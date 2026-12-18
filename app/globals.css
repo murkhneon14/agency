@@ -953,3 +953,40 @@ body:has(.projects-page) {
     font-size: 24px;
   }
 }
+
+.case-study__award {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: var(--projects-ink);
+  background: #fff4d6;
+  border: 1px solid #f1d58a;
+}
+
+.case-study__award img {
+  flex-shrink: 0;
+  width: 96px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.case-study__award > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.case-study__award strong {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.case-study__award > span > span {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--projects-secondary);
+}
