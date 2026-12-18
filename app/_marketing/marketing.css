@@ -430,7 +430,7 @@
 
         .marketing-site .hero-watermark-wrap {
             position: absolute;
-            top: 40%;
+            top: 30%;
             left: 50%;
             transform: translate(-50%, -50%);
             display: flex;
@@ -463,7 +463,7 @@
 
         .marketing-site .hero-play-button {
             position: absolute;
-            top: 48%;
+            top: 64%;
             left: 50%;
             transform: translate(-50%, -50%);
             width: 76px;
@@ -810,7 +810,7 @@
         }
 
         .marketing-site .frag-letter:nth-child(11) {
-            transform: rotate(-30deg);
+            transform: rotate(-9deg);
         }
 
         .marketing-site .frag-letter:nth-child(12) {
@@ -906,8 +906,12 @@
         }
 
         @media (max-width: 768px) {
-            .marketing-site .polaroids-collage > .polaroid-card:nth-child(n + 4) {
+            .marketing-site .polaroids-collage > .polaroid-card:nth-child(n + 5) {
                 display: none;
+            }
+            .marketing-site .built-headline {
+                flex-wrap: wrap;
+                row-gap: 6px;
             }
             .marketing-site .polaroids-collage {
                 grid-template-columns: repeat(2, 1fr);
@@ -916,6 +920,9 @@
         }
 
         @media (max-width: 480px) {
+            .marketing-site .polaroids-collage > .polaroid-card:nth-child(4) {
+                display: none;
+            }
             .marketing-site .polaroids-collage {
                 grid-template-columns: 1fr;
                 max-width: 320px;
@@ -1428,11 +1435,11 @@
         }
 
         .marketing-site .blue-card .kree-watermark-logo {
-            color: rgba(255, 255, 255, 0.45);
+            color: rgba(255, 255, 255, 0.78);
         }
 
         .marketing-site .green-card .kree-watermark-logo {
-            color: rgba(0, 0, 0, 0.16);
+            color: rgba(20, 45, 10, 0.42);
         }
 
         .marketing-site .kree-card-details {

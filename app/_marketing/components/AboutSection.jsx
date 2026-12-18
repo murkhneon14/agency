@@ -14,10 +14,6 @@ export default function AboutSection() {
       </div>
       <div className="story-section" style={{"marginTop":"20px"}} id="services">
         {" "}
-        <p className="about-tag">
-          {"About 8bitbrains"}
-        </p>
-        {" "}
         <p className="story-text">
           {"There's a reason our logo is a 🧠 Brain. They are known for one thing:"}
         </p>

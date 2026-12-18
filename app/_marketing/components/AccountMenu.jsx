@@ -61,7 +61,7 @@ export default function AccountMenu({ account, includeSiteNavigation = false }) 
         ref={triggerRef}
         type="button"
         className="menu-dots account-menu-trigger"
-        aria-label={account ? "Open account menu" : "Open sign-in menu"}
+        aria-label={includeSiteNavigation ? "Open menu" : account ? "Open account menu" : "Open sign-in menu"}
         aria-haspopup="true"
         aria-expanded={open}
         aria-controls={panelId}
@@ -74,7 +74,7 @@ export default function AccountMenu({ account, includeSiteNavigation = false }) 
       </button>
 
       {open && (
-        <div className={`account-menu-panel${includeSiteNavigation ? " account-menu-panel--site" : ""}`} id={panelId} aria-label="Account options">
+        <div className={`account-menu-panel${includeSiteNavigation ? " account-menu-panel--site" : ""}`} id={panelId} aria-label={includeSiteNavigation ? "Menu" : "Account options"}>
           {includeSiteNavigation && (
             <>
               <nav className="account-menu-site-nav" aria-label="Site navigation">
