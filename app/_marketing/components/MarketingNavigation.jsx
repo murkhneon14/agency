@@ -1,3 +1,4 @@
+import { START_PROJECT_LINK, SEND_MESSAGE_LINK } from "../contact.js";
 import AccountMenu from "./AccountMenu.jsx";
 
 export default function MarketingNavigation({ account }) {
@@ -60,7 +61,7 @@ export default function MarketingNavigation({ account }) {
             {" "}
           </a>
           {" "}
-          <a href="/projects/mobile-apps" className="nav-link">
+          <a href="/projects/case-studies" className="nav-link">
             {" "}
             <div className="nav-link-left">
               {" "}
@@ -168,7 +169,7 @@ export default function MarketingNavigation({ account }) {
         {" "}
         <div className="nav-actions">
           {" "}
-          <a href="mailto:nectarsof@gmail.com" className="nav-action">
+          <a href={START_PROJECT_LINK} target="_blank" rel="noreferrer" className="nav-action">
             {" "}
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{"flexShrink":"0"}}>
               <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
@@ -183,7 +184,7 @@ export default function MarketingNavigation({ account }) {
             {" "}
           </a>
           {" "}
-          <a href="mailto:nectarsof@gmail.com" className="nav-action">
+          <a href={SEND_MESSAGE_LINK} target="_blank" rel="noreferrer" className="nav-action">
             {" "}
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{"flexShrink":"0"}}>
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>

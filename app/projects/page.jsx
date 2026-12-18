@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function ProjectsIndexPage() {
-  redirect("/projects/mobile-apps");
+  redirect("/projects/case-studies");
 }

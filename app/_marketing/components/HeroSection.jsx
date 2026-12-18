@@ -1,5 +1,6 @@
 "use client";
 
+import { START_PROJECT_LINK } from "../contact.js";
 import { useRef, useState } from "react";
 
 export default function HeroSection() {
@@ -55,7 +56,7 @@ export default function HeroSection() {
       {" "}
       <div className="hero-buttons">
         {" "}
-        <a href="mailto:nectarsof@gmail.com" className="hero-pill-btn">
+        <a href={START_PROJECT_LINK} target="_blank" rel="noreferrer" className="hero-pill-btn">
           {" "}
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{"flexShrink":"0"}}>
             <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>

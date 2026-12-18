@@ -15,9 +15,9 @@ const mobileAppProjects = numberedProjects(
 const mobileApps = [
   {
     id: "find-my-tutor-app-store",
-    label: "Find My Tutor mobile app",
+    label: "Find My Tutor app screens",
     href: "https://apps.apple.com/in/app/find-my-tutor/id6755203370",
-    src: "https://image.thum.io/get/width/1200/crop/1000/noanimate/https://apps.apple.com/in/app/find-my-tutor/id6755203370",
+    src: "/projects/case-studies/find-my-tutor-screens.webp",
   },
   mobileAppProjects[0],
   {
@@ -84,6 +84,7 @@ const branding = numberedProjects(
 );
 
 export const projectCategories = [
+  { slug: "case-studies", label: "Case Studies", projects: [] },
   { slug: "mobile-apps", label: "Mobile Apps", projects: mobileApps },
   { slug: "web-apps", label: "Web Apps", projects: webApps },
   { slug: "websites", label: "Websites", projects: websites },
