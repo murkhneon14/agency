@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projectCategories } from "../data";
 import { caseStudies } from "../caseStudies";
-import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, START_PROJECT_LINK } from "../../_marketing/contact.js";
+import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, MSME_NUMBER, START_PROJECT_LINK } from "../../_marketing/contact.js";
 import SiteSidebar from "../../components/Sidebar";
 import { getSignedInContext } from "../../../lib/auth/guards.js";
 
@@ -135,7 +135,7 @@ export default async function ProjectCategoryPage({ params }) {
               <a href={CONTACT_PHONE_TEL}>Call {CONTACT_PHONE_DISPLAY} <span>↗</span></a>
             </div>
             <div className="projects-footer__bottom">
-              <span>© 2026 8bitbrains | All rights reserved</span>
+              <span>© 2026 8bitbrains | All rights reserved{MSME_NUMBER ? ` | MSME (Udyam) registered: ${MSME_NUMBER}` : ""}</span>
               <a href="https://x.com/8bitbrains" target="_blank" rel="noreferrer">Follow on X ↗</a>
             </div>
           </footer>

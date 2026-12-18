@@ -12,4 +12,4 @@ export const START_PROJECT_LINK = whatsappLink("Hi 8bitbrains, I'd like to start
 export const SEND_MESSAGE_LINK = whatsappLink("Hi 8bitbrains, I have a question.");
 
 // Fill in the Udyam (MSME) registration number to show it in the footer.
-export const MSME_NUMBER = "";
+export const MSME_NUMBER = "UDYAM-AR-10-0007555";
