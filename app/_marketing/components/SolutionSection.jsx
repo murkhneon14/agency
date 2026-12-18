@@ -81,12 +81,12 @@ export default function SolutionSection() {
             {" "}
             <div className="polaroid-img-wrap" style={{"height":"180px","background":"#C5F77A","display":"flex","alignItems":"center","justifyContent":"center"}}>
               {" "}
-              <img src="/anp.png" alt="Icon/Facee" style={{"width":"130px","height":"130px","objectFit":"contain","imageRendering":"pixelated","borderRadius":"12px"}} />
+              <img src="/anp.png" alt="Pixel face icon" style={{"width":"130px","height":"130px","objectFit":"contain","imageRendering":"pixelated","borderRadius":"12px"}} />
               {" "}
             </div>
             {" "}
             <div className="polaroid-caption">
-              {"Icon/Facee"}
+              {"Icon design"}
             </div>
             {" "}
           </div>
@@ -246,7 +246,7 @@ export default function SolutionSection() {
           <p className="story-text" style={{"marginTop":"24px"}}>
             {"But as one team that sees the "}
             <span className="highlighter-green">
-              {"whole picture:"}
+              {"whole picture."}
             </span>
           </p>
           {" "}
