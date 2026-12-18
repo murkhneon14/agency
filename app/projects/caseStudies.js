@@ -8,6 +8,13 @@ export const caseStudies = [
     platforms: ["iOS", "Android", "Website"],
     summary:
       "A tutor marketplace that connects students with local tutors by subject and location, live on the App Store and Google Play.",
+    award: {
+      title: "Won ₹10 lakh in government incubation funding",
+      detail:
+        "Find My Tutor, which we built from scratch, was a Winner for Incubation at the Arunachal Pradesh Entrepreneurship Development Program 5.0, sponsored by the Government of Arunachal Pradesh.",
+      photo: "/projects/case-studies/find-my-tutor-award.webp",
+      photoAlt: "Find My Tutor receiving the ₹10,00,000 incubation award cheque at the Arunachal Pradesh Entrepreneurship Development Program 5.0",
+    },
     highlights: [
       "Search for verified tutors nearby, with filters by subject, grade, distance and more",
       "Direct chat between students and tutors, with no middleman",
