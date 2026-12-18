@@ -3,14 +3,45 @@
 import { START_PROJECT_LINK } from "../contact.js";
 import { useRef, useState } from "react";
 
+const SHOWREEL_SRC = "/video/8bitbrains-showreel.mp4";
+const SHOWREEL_POSTER = "/video/8bitbrains-showreel-poster.webp";
+
 export default function HeroSection() {
   const showcaseRef = useRef(null);
-  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef(null);
+  const [isMuted, setIsMuted] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
   const [isPressed, setIsPressed] = useState(false);
 
   function playShowreel() {
     setIsPressed(true);
     window.setTimeout(() => setIsPressed(false), 200);
+    const video = videoRef.current;
+    if (!video) return;
+    setHasStarted(true);
+    video.play().catch(() => {
+      video.muted = true;
+      setIsMuted(true);
+      video.play().catch(() => {});
+    });
+  }
+
+  function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused || video.ended) {
+      playShowreel();
+    } else {
+      video.pause();
+    }
+  }
+
+  function toggleMute() {
+    const video = videoRef.current;
+    const nextMuted = !isMuted;
+    if (video) video.muted = nextMuted;
+    setIsMuted(nextMuted);
   }
 
   async function toggleFullscreen() {
@@ -22,7 +53,14 @@ export default function HeroSection() {
       return;
     }
 
-    await showcase.requestFullscreen().catch(() => {});
+    if (showcase.requestFullscreen) {
+      await showcase.requestFullscreen().catch(() => {});
+      return;
+    }
+
+    // iPhone Safari only allows fullscreen on the video itself.
+    const video = videoRef.current;
+    if (video && video.webkitEnterFullscreen) video.webkitEnterFullscreen();
   }
 
   return (
@@ -88,62 +126,62 @@ export default function HeroSection() {
       {" "}
       <div className="hero-showcase-card" ref={showcaseRef}>
         {" "}
-        <div className="hero-video-viewport">
-          {" "}
-          <img src="/grass-hill.png" alt="8bitbrains Showreel Hill" className="hero-showcase-hill" />
-          {" "}
-          <div className="hero-watermark-wrap">
-            {" "}
-            <img src="/logo1.png" alt="8 logo" className="hero-watermark-logo" />
-            {" "}
-            <span className="hero-watermark-text">
-              {"8BITBRAINS"}
-            </span>
-            {" "}
-          </div>
-          {" "}
-          <button type="button" className={`hero-play-button${isPressed ? " is-pressed" : ""}`} title="Play Showreel" aria-label="Play Showreel" onClick={playShowreel}>
-            {" "}
-            <svg width="22" height="24" viewBox="0 0 22 24" fill="#ffffff">
-              {" "}
-              <polygon points="3,1 20,12 3,23"></polygon>
-              {" "}
-            </svg>
-            {" "}
-          </button>
-          {" "}
+        <div className={`hero-video-viewport hero-video-viewport--video${isPlaying ? " is-playing" : ""}`}>
+          <video
+            ref={videoRef}
+            className="hero-showreel-video"
+            src={SHOWREEL_SRC}
+            poster={SHOWREEL_POSTER}
+            preload="none"
+            playsInline
+            muted={isMuted}
+            controls={false}
+            aria-label="8bitbrains showreel"
+            onClick={togglePlayback}
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onEnded={() => setIsPlaying(false)}
+          />
+          {!isPlaying ? (
+            <button type="button" className={`hero-play-button${isPressed ? " is-pressed" : ""}`} title={hasStarted ? "Resume Showreel" : "Play Showreel"} aria-label={hasStarted ? "Resume Showreel" : "Play Showreel"} onClick={playShowreel}>
+              <svg width="22" height="24" viewBox="0 0 22 24" fill="#ffffff">
+                <polygon points="3,1 20,12 3,23"></polygon>
+              </svg>
+            </button>
+          ) : null}
         </div>
-        {" "}
         <div className="hero-controls-bar">
           {" "}
           <div className="hero-controls-left">
             {" "}
-            <button type="button" className="hero-ctrl-icon-btn" title="Play/Pause">
-              {" "}
-              <svg width="13" height="13" viewBox="0 0 14 14" fill="#233F53">
-                {" "}
-                <polygon points="2,1 12,7 2,13"></polygon>
-                {" "}
-              </svg>
-              {" "}
+            <button type="button" className="hero-ctrl-icon-btn" title={isPlaying ? "Pause" : "Play"} aria-label={isPlaying ? "Pause showreel" : "Play showreel"} onClick={togglePlayback}>
+              {isPlaying ? (
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="#233F53">
+                  <rect x="2" y="1" width="3.5" height="12" rx="1"></rect>
+                  <rect x="8.5" y="1" width="3.5" height="12" rx="1"></rect>
+                </svg>
+              ) : (
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="#233F53">
+                  <polygon points="2,1 12,7 2,13"></polygon>
+                </svg>
+              )}
             </button>
             {" "}
-            <button type="button" className="hero-ctrl-pill" id="heroMuteToggle" aria-pressed={!isMuted} onClick={() => setIsMuted((muted) => !muted)}>
-              {" "}
+            <button type="button" className="hero-ctrl-pill" id="heroMuteToggle" aria-pressed={isMuted} onClick={toggleMute}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#233F53" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                {" "}
                 <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-                {" "}
-                <line x1="23" y1="9" x2="17" y2="15"></line>
-                {" "}
-                <line x1="17" y1="9" x2="23" y2="15"></line>
-                {" "}
+                {isMuted ? (
+                  <>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                  </>
+                ) : (
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path>
+                )}
               </svg>
-              {" "}
               <span>
-                {isMuted ? "Mute" : "Sound On"}
+                {isMuted ? "Sound Off" : "Sound On"}
               </span>
-              {" "}
             </button>
             {" "}
           </div>
