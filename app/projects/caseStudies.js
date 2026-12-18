@@ -29,11 +29,11 @@ export const caseStudies = [
     title: "Gaming Hub Lekhi",
     sector: "Gaming cafe, Arunachal Pradesh",
     year: "2026",
-    platforms: ["Website", "Management system"],
+    platforms: ["Website", "Online booking", "POS"],
     summary:
-      "A public website and a full cafe management system for a gaming cafe: stations, bookings, billing, snacks and reports in one place.",
+      "A public website with online booking, and a full point-of-sale and cafe management system: stations, bookings, billing, snacks and reports in one place.",
     highlights: [
-      "Scroll-driven website with a real-time 3D PS5 model, a games menu and a shop page",
+      "Scroll-driven website with a real-time 3D PS5 model, a games menu, a shop page and private event booking",
       "Live station timers, counter bookings, and billing by cash, UPI or split payment",
       "Snack stock with low-stock alerts, daily and monthly income reports, and an audit trail that can't be edited",
       "Staff sign-in with admin and staff roles, tested on laptops, phones and tablets",
@@ -45,8 +45,28 @@ export const caseStudies = [
     },
     note: "Delivered by our team under our earlier studio name, Nectar Corp. Client address and amounts are hidden.",
     links: [
+      { label: "Visit website", href: "https://www.gaminghublekhi.store/" },
       { label: "View delivery note", href: "/projects/case-studies/gaming-hub-delivery-note.webp" },
     ],
+  },
+  {
+    id: "moolmaati",
+    title: "Moolmaati",
+    sector: "Handloom saree brand",
+    platforms: ["Website", "Online store", "Ordering system"],
+    summary:
+      "An online store for a heritage handloom saree brand, with an end-to-end ordering and booking system from browsing to checkout.",
+    highlights: [
+      "Collections with weave filters and price sorting, a wishlist, a bag and customer accounts",
+      "Story pages on the brand's weaving traditions and craft",
+      "Direct WhatsApp line to the brand, newsletter sign-up and customer story sharing",
+    ],
+    cover: {
+      src: "/projects/websites/moolmaati.webp",
+      alt: "Home page of the Moolmaati handloom saree website",
+      tone: "photo",
+    },
+    links: [{ label: "Visit website", href: "https://www.moolmaati.co.in/" }],
   },
   {
     id: "lekhi-tutorials",

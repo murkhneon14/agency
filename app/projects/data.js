@@ -48,6 +48,18 @@ const webApps = numberedProjects(
 
 const featuredWebsites = [
   {
+    id: "moolmaati",
+    label: "Moolmaati — handloom saree store",
+    href: "https://www.moolmaati.co.in/",
+    src: "/projects/websites/moolmaati.webp",
+  },
+  {
+    id: "gaming-hub-lekhi",
+    label: "Gaming Hub Lekhi — gaming cafe with online booking",
+    href: "https://www.gaminghublekhi.store/",
+    src: "/projects/websites/gaming-hub-lekhi.webp",
+  },
+  {
     id: "lekhi-tutorials",
     label: "The Lekhi Tutorials",
     href: "https://www.thelekhitutorials.in/",
