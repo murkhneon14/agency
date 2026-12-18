@@ -75,6 +75,15 @@ export default async function ProjectCategoryPage({ params }) {
                       {study.platforms.map((platform) => <li key={platform}>{platform}</li>)}
                     </ul>
                     <p className="case-study__summary">{study.summary}</p>
+                    {study.award && (
+                      <a className="case-study__award" href={study.award.photo} target="_blank" rel="noreferrer">
+                        <img src={study.award.photo} alt={study.award.photoAlt} loading="lazy" />
+                        <span>
+                          <strong>{study.award.title}</strong>
+                          <span>{study.award.detail}</span>
+                        </span>
+                      </a>
+                    )}
                     {study.highlights.length > 0 && (
                       <ul className="case-study__highlights">
                         {study.highlights.map((item) => <li key={item}>{item}</li>)}
