@@ -1,5 +1,6 @@
 "use client";
 
+import { START_PROJECT_LINK, SEND_MESSAGE_LINK } from "../contact.js";
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -28,7 +29,7 @@ export default function AccountMenu({ account, includeSiteNavigation = false }) 
         : "";
   const siteNavigation = [
     { label: "Home", href: "/", key: "home" },
-    { label: "Projects", href: "/projects/mobile-apps", key: "projects" },
+    { label: "Projects", href: "/projects/case-studies", key: "projects" },
     { label: "My Project", href: "/signup", key: "my-project" },
     { label: "Pricing", href: "/#pricing", key: "pricing" },
   ];
@@ -60,7 +61,7 @@ export default function AccountMenu({ account, includeSiteNavigation = false }) 
       <button
         ref={triggerRef}
         type="button"
-        className="menu-dots account-menu-trigger"
+        className={`menu-dots account-menu-trigger${includeSiteNavigation ? " menu-dots--bars" : ""}`}
         aria-label={includeSiteNavigation ? "Open menu" : account ? "Open account menu" : "Open sign-in menu"}
         aria-haspopup="true"
         aria-expanded={open}
@@ -98,8 +99,8 @@ export default function AccountMenu({ account, includeSiteNavigation = false }) 
               </nav>
               <div className="account-menu-site-contact">
                 <p className="account-menu-section-label">Start Project</p>
-                <a className="account-menu-action" href="tel:8789053612">Start Project</a>
-                <a className="account-menu-action" href="https://wa.me/918789053612" target="_blank" rel="noreferrer">Send a Message</a>
+                <a className="account-menu-action" href={START_PROJECT_LINK} target="_blank" rel="noreferrer">Start Project</a>
+                <a className="account-menu-action" href={SEND_MESSAGE_LINK} target="_blank" rel="noreferrer">Send a Message</a>
               </div>
             </>
           )}

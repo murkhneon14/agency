@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsappLink } from "../contact.js";
 import { useState } from "react";
 
 const serviceDetails = {
@@ -86,11 +87,11 @@ function MessageIcon() {
 function ProjectActions({ subject }) {
   return (
     <div className="kree-btn-group">
-      <a href={`mailto:nectarsof@gmail.com?subject=${encodeURIComponent(subject)}`} className="kree-btn-start">
+      <a href={whatsappLink(`Hi 8bitbrains, ${subject}`)} target="_blank" rel="noreferrer" className="kree-btn-start">
         <ProjectIcon />
         Start Project
       </a>
-      <a href={`mailto:nectarsof@gmail.com?subject=${encodeURIComponent(subject.replace("Start Project", "Project Inquiry"))}`} className="kree-btn-message">
+      <a href={whatsappLink(`Hi 8bitbrains, ${subject.replace("Start Project", "Project Inquiry")}`)} target="_blank" rel="noreferrer" className="kree-btn-message">
         <MessageIcon />
         Send a Message
       </a>

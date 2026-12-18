@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projectCategories } from "../data";
+import { caseStudies } from "../caseStudies";
+import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, START_PROJECT_LINK } from "../../_marketing/contact.js";
 import SiteSidebar from "../../components/Sidebar";
 import { getSignedInContext } from "../../../lib/auth/guards.js";
 
@@ -15,7 +17,7 @@ export async function generateMetadata({ params }) {
   const category = projectCategories.find((item) => item.slug === slug);
   return {
     title: category ? `${category.label} Projects — 8bitbrains` : "Projects — 8bitbrains",
-    description: "Selected app, website, and brand projects by 8bitbrains.",
+    description: "Case studies and selected app, website and brand projects by 8bitbrains.",
   };
 }
 
@@ -48,6 +50,49 @@ export default async function ProjectCategoryPage({ params }) {
             ))}
           </nav>
 
+          {category.slug === "case-studies" ? (
+            <section className="case-studies" aria-label="Case studies">
+              <header className="case-studies__intro">
+                <h1>Case studies</h1>
+                <p>Websites, iOS and Android apps and management systems we designed, built and handed over.</p>
+              </header>
+              {caseStudies.map((study, index) => (
+                <article className="case-study" key={study.id}>
+                  <div className={`case-study__cover case-study__cover--${study.cover.tone}`}>
+                    <img
+                      src={study.cover.src}
+                      alt={study.cover.alt}
+                      loading={index === 0 ? "eager" : "lazy"}
+                    />
+                  </div>
+                  <div className="case-study__body">
+                    <p className="case-study__meta">
+                      {study.sector}
+                      {study.year ? ` · ${study.year}` : ""}
+                    </p>
+                    <h2 className="case-study__title">{study.title}</h2>
+                    <ul className="case-study__platforms" aria-label="Platforms">
+                      {study.platforms.map((platform) => <li key={platform}>{platform}</li>)}
+                    </ul>
+                    <p className="case-study__summary">{study.summary}</p>
+                    {study.highlights.length > 0 && (
+                      <ul className="case-study__highlights">
+                        {study.highlights.map((item) => <li key={item}>{item}</li>)}
+                      </ul>
+                    )}
+                    {study.note && <p className="case-study__note">{study.note}</p>}
+                    <div className="case-study__links">
+                      {study.links.map((link) => (
+                        <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                          {link.label} <span aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </section>
+          ) : (
           <section className="projects-gallery" aria-label={`${category.label} portfolio`}>
             {category.projects.map((project, index) => {
               const image = (
@@ -78,6 +123,7 @@ export default async function ProjectCategoryPage({ params }) {
               );
             })}
           </section>
+          )}
 
           <footer className="projects-footer">
             <div className="projects-footer__cta">
@@ -85,8 +131,8 @@ export default async function ProjectCategoryPage({ params }) {
               <strong>big together :)</strong>
             </div>
             <div className="projects-footer__actions">
-              <a href="tel:8789053612">Start Project <span>↗</span></a>
-              <a href="https://wa.me/918789053612" target="_blank" rel="noreferrer">Send a Message <span>↗</span></a>
+              <a href={START_PROJECT_LINK} target="_blank" rel="noreferrer">Start Project on WhatsApp <span>↗</span></a>
+              <a href={CONTACT_PHONE_TEL}>Call {CONTACT_PHONE_DISPLAY} <span>↗</span></a>
             </div>
             <div className="projects-footer__bottom">
               <span>© 2026 8bitbrains | All rights reserved</span>
